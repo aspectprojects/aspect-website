@@ -1,5 +1,5 @@
 ---
-// Website enquiry form. Details go to HubSpot (via /api/enquiry). If the person
+// Website enquiry form. Details go to Aspect's CRM as a new lead (via /api/enquiry). If the person
 // ticks the email box, they are also signed up to Aspect's email platform.
 import { EMAIL_PLATFORM_URL } from '../data/site';
 const subscribeUrl = EMAIL_PLATFORM_URL ? `${EMAIL_PLATFORM_URL.replace(/\/$/, '')}/subscribe` : '';

@@ -1,2 +1,3 @@
 # Copy to .dev.vars for local development. Never commit .dev.vars.
-HUBSPOT_TOKEN=
+CRM_LEADS_KEY=
+# CRM_URL=https://crm.aspectprojects.co.nz

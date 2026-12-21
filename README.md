@@ -11,13 +11,13 @@ The public website for Aspect Projects Ltd (www.aspectprojects.co.nz), with the 
 | `/projects-news` | Projects & News, with type and focus-area filters |
 | `/projects/<slug>` | Feature project pages |
 | `/news/<slug>` | Articles |
-| `/api/enquiry` | Enquiry form endpoint: creates or updates the HubSpot contact and adds the enquiry as a note |
+| `/api/enquiry` | Enquiry form endpoint: sends each enquiry to Aspect's CRM, where it becomes a new deal in Lead |
 
 Content (projects and articles) lives in `src/data/content.ts` for now. The staff portal will replace this with a database and an approval step.
 
 ## Forms
 
-- **Enquiries** go to HubSpot through `/api/enquiry`. Set the `HUBSPOT_TOKEN` secret (a HubSpot private app token with `crm.objects.contacts.write` and notes access). Without it, enquiries are accepted but not stored, and the form says so.
+- **Enquiries** go to Aspect's CRM (aspect-crm) through `/api/enquiry`, using the CRM's **Website leads** endpoint (`POST <CRM_URL>/api/leads/web`). In the CRM, an admin creates a key under **Settings → Website leads** and picks who owns website leads; add that key here as the `CRM_LEADS_KEY` secret. `CRM_URL` is set in `cloudflare.config.ts` (`https://crm.aspectprojects.co.nz`). Without the key, enquiries are accepted but not stored, and the form says so.
 - **Email sign-ups** post straight to Aspect's email platform (`<EMAIL_PLATFORM_URL>/subscribe`), which handles double opt-in and spam protection. Set `EMAIL_PLATFORM_URL` in `src/data/site.ts`. In the email platform's settings, set the sign-up redirect to `https://www.aspectprojects.co.nz/subscribed`.
 
 ## Develop
@@ -30,7 +30,7 @@ npm run build      # static pages plus the Worker for /api routes
 
 ## Deploy
 
-In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, choose this repository, build command `npm run build`, deploy command `npx cf deploy --prebuilt`. Every push to `main` redeploys. Add the `HUBSPOT_TOKEN` secret under **Settings → Variables and Secrets**.
+In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, choose this repository, build command `npm run build`, deploy command `npx cf deploy --prebuilt`. Every push to `main` redeploys. Add the `CRM_LEADS_KEY` secret under **Settings → Variables and Secrets**.
 
 ## Brand
 
