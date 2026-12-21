@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { projects, allPosts, FOCUS_AREAS, type Project } from '../../data/content';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+const area = FOCUS_AREAS[project.focusArea];
+const related = allPosts().filter((p) => p.type === 'project' && p.focusArea === project.focusArea && p.href !== `/projects/${project.slug}`).slice(0, 3);
+const isSchool = project.focusArea === 'learning';
+---
+<Base title={project.title} description={project.summary} active="news" image={project.hero.src}>
+  <section class="container head">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/projects-news">Projects &amp; News</a><span aria-hidden="true">/</span><a href={area.href}>{area.name}</a><span aria-hidden="true">/</span><span aria-current="page">{project.title}</span></nav>
+    <div class="head-grid">
+      <div class="stack" style="gap: 18px">
+        <div class="eyebrow ruled">Project · {area.name}</div>
+        <h1 class="title">{project.title}</h1>
+      </div>
+      <p class="lead summary">{project.summary}</p>
+    </div>
+  </section>
+
+  <div class="hero"><img src={project.hero.src} alt={project.hero.alt} style={`object-position: ${project.hero.position ?? '50% 50%'}`} width="1600" height="900"></div>
+
+  <section aria-label="Project facts" class="facts-band">
+    <dl class="container facts">
+      {project.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="container section split">
+    <div class="stack" style="gap: 20px">
+      <div class="eyebrow">The brief</div>
+      <h2 class="h2">{project.brief.headline}</h2>
+    </div>
+    <div class="stack brief">{project.brief.paragraphs.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="band-alt">
+    <div class="container section stack" style="gap: 48px">
+      <div class="stack" style="gap: 16px; max-width: 640px">
+        <div class="eyebrow">How we delivered it</div>
+        <h2 class="h2">Project management at the centre of the job.</h2>
+      </div>
+      <div class="cards-3 delivery">
+        {project.delivery.map((d, i) => (
+          <div class="service"><span class="num">0{i + 1}</span><h3 class="h3">{d.promise}</h3><p class="body">{d.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {project.media.layout === 'before-after' && (
+    <section class="container media" aria-label="Before and after">
+      <div class="eyebrow">Before and after</div>
+      <div class="pair">
+        <figure><img src={project.media.before.src} alt={project.media.before.alt} loading="lazy" width="1200" height="800"><figcaption class="tag tag-light">Before</figcaption></figure>
+        <figure><img src={project.media.after.src} alt={project.media.after.alt} loading="lazy" width="1200" height="800"><figcaption class="tag">After</figcaption></figure>
+      </div>
+      {project.aiEditNote && <p class="muted">Some background details in the photos on this page have been edited with AI to protect the privacy of the school.</p>}
+    </section>
+  )}
+  {project.media.layout === 'progress' && (
+    <section class="container media" aria-label="Progress">
+      <div class="eyebrow">Progress</div>
+      <div class="cards-3 progress">
+        {project.media.items.map((m, i) => (
+          <figure>
+            <div class="pic"><img src={m.src} alt={m.alt} loading="lazy" width="1200" height="900"><span class="tag">0{i + 1}</span></div>
+            <figcaption><strong>{m.stage}</strong><span class="muted">{m.date}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      {project.aiEditNote && <p class="muted">Some background details in the photos on this page have been edited with AI to protect privacy.</p>}
+    </section>
+  )}
+
+  <section class="container result split">
+    <div class="stack" style="gap: 20px">
+      <div class="eyebrow">The result</div>
+      <p class="body" style="font-size: 18px; line-height: 1.7">{project.result}</p>
+    </div>
+    {project.quote && (
+      <figure class="quote">
+        <blockquote>“{project.quote.text}”</blockquote>
+        <figcaption>{project.quote.name}</figcaption>
+      </figure>
+    )}
+  </section>
+
+  <section class="band-dark">
+    <div class="container cta">
+      <div class="stack" style="gap: 12px">
+        <h2 class="h2" style="font-size: 34px">{isSchool ? 'Planning work at your school?' : 'Planning a similar project?'}</h2>
+        <p style="color: #d6d6d6; font-size: 17px">{isSchool ? 'Talk with us about the scope, proposed timing and how the work fits around your school calendar.' : 'Talk with us about the scope, proposed timing and next steps.'}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" href="/#contact">Discuss a project</a>
+        <a class="btn btn-outline-light" href="/#contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="container section stack" style="gap: 40px">
+      <div class="section-head">
+        <h2 class="h2" style="font-size: 32px">More {area.name} projects</h2>
+        <a href="/projects-news" class="text-link">All projects</a>
+      </div>
+      <div class="cards-3">{related.map((post) => <PostCard post={post} />)}</div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .head { padding-top: 48px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px; }
+  .crumbs { font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 10px; }
+  .crumbs a { color: var(--ink-muted); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .head-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px 64px; align-items: end; }
+  .title { font-size: clamp(38px, 4.6vw, 56px); line-height: 1.08; font-weight: 300; }
+  .summary { text-align: right; }
+  .hero img { width: 100%; height: 640px; max-height: 70vh; object-fit: cover; }
+  .facts-band { border-bottom: 1px solid #e4e4e4; }
+  .facts { margin: 0 auto; padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 28px; }
+  .facts div { display: flex; flex-direction: column; gap: 6px; }
+  .facts dt { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+  .facts dd { margin: 0; font-size: 17px; font-weight: 700; }
+  .brief { gap: 18px; font-size: 18px; line-height: 1.7; color: var(--ink-body); padding-top: 50px; }
+  .service { background: #fff; padding: 32px; border-top: 3px solid var(--ink); display: flex; flex-direction: column; gap: 12px; }
+  .num { font-size: 15px; color: var(--ink-muted); }
+  .media { padding-top: 96px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+  .pair figure, .pic { position: relative; }
+  .pair img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .progress img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .progress figure { display: flex; flex-direction: column; gap: 12px; }
+  .progress figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 17px; }
+  .tag { position: absolute; top: 16px; left: 16px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 12px; }
+  .tag-light { background: #fff; color: var(--ink); }
+  .result { padding-top: 48px; padding-bottom: 96px; align-items: start; }
+  .quote { padding: 36px 40px; background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 18px; }
+  .quote blockquote { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 300; }
+  .quote figcaption { font-size: 14px; color: #bdbdbd; }
+  .cta { padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  @media (max-width: 760px) {
+    .summary { text-align: left; }
+    .brief { padding-top: 0; }
+    .hero img { height: 360px; }
+  }
+</style>

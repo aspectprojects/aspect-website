@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="top">
+      <img src="/brand/aspect-logo-on-dark.png" alt="Aspect Projects" width="182" height="64" loading="lazy">
+      <div class="contact">
+        <div class="title">Contact</div>
+        <a href="mailto:hello@aspectprojects.co.nz">hello@aspectprojects.co.nz</a><br>
+        <a href="tel:063235557">06 323 5557</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {year} Aspect Projects Ltd</span>
+      <span class="links"><a href="/privacy">Privacy</a><a href="/portal">Staff portal</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #d6d6d6; }
+  .inner { padding-top: 64px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 40px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+  .top img { height: 64px; width: auto; }
+  .contact { text-align: right; font-size: 15px; line-height: 1.9; }
+  .contact .title { color: #fff; font-weight: 700; }
+  .contact a { color: #d6d6d6; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #333; font-size: 13px; color: #a8a8a8; }
+  .links { display: flex; gap: 24px; }
+  .links a { color: #a8a8a8; }
+  @media (max-width: 640px) { .contact { text-align: left; } }
+</style>

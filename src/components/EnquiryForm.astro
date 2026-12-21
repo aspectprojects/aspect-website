@@ -1,0 +1,96 @@
+---
+// Website enquiry form. Details go to HubSpot (via /api/enquiry). If the person
+// ticks the email box, they are also signed up to Aspect's email platform.
+import { EMAIL_PLATFORM_URL } from '../data/site';
+const subscribeUrl = EMAIL_PLATFORM_URL ? `${EMAIL_PLATFORM_URL.replace(/\/$/, '')}/subscribe` : '';
+---
+<form class="enquiry" method="post" action="/api/enquiry" data-subscribe={subscribeUrl}>
+  <fieldset class="choice">
+    <legend>I would like to</legend>
+    <label><input type="radio" name="intent" value="Discuss a project" checked> Discuss a project</label>
+    <label><input type="radio" name="intent" value="Book a site visit"> Book a site visit</label>
+    <label><input type="radio" name="intent" value="Request a quote"> Request a quote</label>
+  </fieldset>
+  <div class="grid">
+    <label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+    <label class="field">Company or school<input type="text" name="company" autocomplete="organization"></label>
+    <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+    <label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
+    <label class="field">I am a
+      <select name="role">
+        <option>Architect</option>
+        <option>Commercial property owner</option>
+        <option>School or education provider</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label class="field">Project type
+      <select name="projectType">
+        <option>Commercial fitout</option>
+        <option>Learning environment project</option>
+        <option>Refurbishment</option>
+        <option>New build</option>
+        <option>Trade package</option>
+      </select>
+    </label>
+  </div>
+  <label class="field">About your project<textarea name="message" rows="4" required></textarea></label>
+  <label class="check"><input type="checkbox" name="optin" value="yes"> Send me occasional updates from Aspect Projects by email. You can unsubscribe at any time.</label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="ts" value="">
+  <button type="submit" class="btn">Send enquiry</button>
+  <p class="form-status" role="status" hidden></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.enquiry');
+  if (form) {
+    const ts = form.querySelector<HTMLInputElement>('input[name="ts"]');
+    if (ts) ts.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      status.hidden = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('/api/enquiry', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || 'Something went wrong.');
+        // Email opt-in goes straight to Aspect's email platform (it sends its own confirmation email).
+        const subscribe = form.dataset.subscribe;
+        if (data.get('optin') === 'yes' && subscribe) {
+          const sub = new URLSearchParams({
+            email: String(data.get('email') || ''),
+            first_name: String(data.get('name') || '').split(' ')[0],
+            organisation: String(data.get('company') || ''),
+            consent: 'yes',
+            source: 'Website enquiry form',
+            ts: String(data.get('ts') || ''),
+          });
+          fetch(subscribe, { method: 'POST', body: sub, mode: 'no-cors' }).catch(() => {});
+        }
+        form.reset();
+        status.textContent = json.message || 'Thanks, we’ve received your enquiry and will be in touch shortly.';
+      } catch (err) {
+        status.textContent = (err as Error).message + ' You can also email hello@aspectprojects.co.nz or call 06 323 5557.';
+      }
+      status.hidden = false;
+      button.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .enquiry { background: #fff; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .choice { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice legend { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .choice label { border: 1.5px solid var(--field); padding: 10px 16px; font-size: 15px; cursor: pointer; }
+  .choice label:has(input:checked) { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .choice input { margin: 0 8px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; }
+  .btn { align-self: flex-start; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  @media (max-width: 640px) { .enquiry { padding: 24px; } }
+</style>

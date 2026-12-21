@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import SignupForm from '../components/SignupForm.astro';
+import { allPosts } from '../data/content';
+const posts = allPosts();
+---
+<Base title="Projects & News" description="Recent projects across Commercial Fitouts and Learning Environments, plus news and practical articles from Aspect Projects." active="news">
+  <section class="container head">
+    <div class="stack" style="gap: 18px">
+      <div class="eyebrow ruled">Projects &amp; News</div>
+      <h1 class="h1">Our work, and what’s new.</h1>
+    </div>
+    <p class="lead">Recent projects across Commercial Fitouts and Learning Environments, plus news and practical articles from our team.</p>
+  </section>
+
+  <div class="container">
+    <div class="filters">
+      <div role="group" aria-label="Post type" class="types">
+        <button type="button" data-type="all" aria-pressed="true">All</button>
+        <button type="button" data-type="project" aria-pressed="false">Projects</button>
+        <button type="button" data-type="news" aria-pressed="false">News</button>
+      </div>
+      <div role="group" aria-label="Focus area" class="areas">
+        <button type="button" data-area="all" aria-pressed="true">All focus areas</button>
+        <button type="button" data-area="commercial" aria-pressed="false">Commercial Fitouts</button>
+        <button type="button" data-area="learning" aria-pressed="false">Learning Environments</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="container posts" aria-label="Posts">
+    <div class="cards-3" id="post-grid">
+      {posts.map((post) => <PostCard post={post} showSummary headingLevel="h2" />)}
+    </div>
+    <p class="empty body" hidden>No posts here yet. Try another filter.</p>
+  </section>
+
+  <SignupForm source="Website – Projects & News page" />
+</Base>
+
+<script>
+  const state = { type: 'all', area: 'all' };
+  const cards = document.querySelectorAll<HTMLElement>('#post-grid .card');
+  const empty = document.querySelector<HTMLElement>('.empty');
+  function apply() {
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (state.type === 'all' || c.dataset.type === state.type) && (state.area === 'all' || c.dataset.area === state.area);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  function wire(selector: string, key: 'type' | 'area') {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(selector);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      state[key] = (key === 'type' ? b.dataset.type : b.dataset.area) || 'all';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+  }
+  wire('.types button', 'type');
+  wire('.areas button', 'area');
+</script>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px 64px; align-items: end; }
+  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 0 32px; border-bottom: 1px solid var(--line); }
+  .types { display: flex; flex-wrap: wrap; gap: 8px; }
+  .types button { background: #fff; color: var(--ink); border: 1.5px solid var(--field); padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .types button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .areas { display: flex; flex-wrap: wrap; gap: 24px; }
+  .areas button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 0; font-size: 14px; color: var(--ink-muted); cursor: pointer; }
+  .areas button[aria-pressed='true'] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 700; }
+  .posts { padding-top: 48px; padding-bottom: 96px; }
+  .empty { margin-top: 24px; }
+</style>

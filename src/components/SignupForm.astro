@@ -1,0 +1,54 @@
+---
+// Email sign-up, posted straight to Aspect's email platform (double opt-in).
+import { EMAIL_PLATFORM_URL } from '../data/site';
+interface Props { source: string; heading?: string; text?: string }
+const {
+  source,
+  heading = 'Get new projects and articles by email.',
+  text = 'Occasional updates from Aspect Projects. You can unsubscribe at any time.',
+} = Astro.props;
+const action = EMAIL_PLATFORM_URL ? `${EMAIL_PLATFORM_URL.replace(/\/$/, '')}/subscribe` : '';
+---
+<section class="band-alt">
+  <div class="container signup">
+    <div class="stack" style="gap: 12px">
+      <h2 class="h2" style="font-size: 34px">{heading}</h2>
+      <p class="body" style="font-size: 17px">{text}</p>
+    </div>
+    <form class="signup-form" method="post" action={action || undefined} data-configured={action ? 'yes' : 'no'}>
+      <div class="row">
+        <label class="field grow">Email<input type="email" name="email" autocomplete="email" required></label>
+        <button type="submit" class="btn">Subscribe</button>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required> Yes, I’d like to receive emails from Aspect Projects. I can unsubscribe at any time.</label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="ts" value="">
+      <input type="hidden" name="source" value={source}>
+      <p class="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.signup-form').forEach((form) => {
+    const ts = form.querySelector<HTMLInputElement>('input[name="ts"]');
+    if (ts) ts.value = String(Date.now());
+    form.addEventListener('submit', (e) => {
+      if (form.dataset.configured !== 'yes') {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('.form-status');
+        if (status) {
+          status.textContent = 'Email sign-ups are not connected yet on this preview site.';
+          status.hidden = false;
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .signup { padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px 64px; align-items: center; }
+  .signup-form { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .grow { flex: 1 1 240px; }
+</style>

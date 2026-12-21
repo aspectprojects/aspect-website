@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articles, projects, type Article } from '../../data/content';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props as { article: Article };
+const dateText = article.date
+  ? new Date(article.date).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  : 'Draft';
+// Link the PNGHS story in the school article to its project page.
+const pnghs = projects.find((p) => p.slug === 'pnghs-flooring-upgrade');
+---
+<Base title={article.title} description={article.summary} active="news" image={article.image.src}>
+  <section class="container head">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/projects-news">Projects &amp; News</a><span aria-hidden="true">/</span><a href="/projects-news">News</a><span aria-hidden="true">/</span><span aria-current="page">{article.title}</span></nav>
+    <div class="eyebrow ruled">News · Article</div>
+    <h1 class="title">{article.title}</h1>
+    <div class="meta"><span>{dateText}</span><span aria-hidden="true">·</span><span>Aspect Projects</span><span aria-hidden="true">·</span><span>{article.readMinutes} min read</span></div>
+  </section>
+
+  <div class="container"><img class="lead-img" src={article.image.src} alt={article.image.alt} style={`object-position: ${article.image.position ?? '50% 50%'}`} width="1600" height="686"></div>
+
+  <article class="container">
+    <div class="prose">
+      <p class="lede">{article.lede}</p>
+      {article.sections.map((s) => (
+        <>
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+        </>
+      ))}
+      {article.slug === 'school-building-work-term-calendar' && pnghs && <p><a href={`/projects/${pnghs.slug}`} class="text-link">Read about the Palmerston North Girls’ High School project</a></p>}
+      <div class="close">
+        <p class="close-h">{article.close.heading}</p>
+        <p>{article.close.text}</p>
+        <div class="btn-row">
+          <a class="btn" href="/#contact">Discuss a project</a>
+          <a class="btn btn-outline" href="/#contact">{article.close.secondary === 'quote' ? 'Request a quote' : 'Book a site visit'}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { padding-top: 48px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 24px; }
+  .crumbs { font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 10px; }
+  .crumbs a { color: var(--ink-muted); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .title { max-width: 900px; font-size: clamp(34px, 4.4vw, 48px); line-height: 1.12; font-weight: 300; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--ink-muted); }
+  .lead-img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .prose { max-width: 720px; padding: 64px 0 96px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.7; color: var(--ink-body); }
+  .lede { font-size: 22px; line-height: 1.6; font-weight: 300; color: var(--ink); }
+  .prose h2 { margin-top: 24px; font-size: 24px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+  .close { margin-top: 32px; padding-top: 28px; border-top: 3px solid var(--ink); display: flex; flex-direction: column; gap: 16px; }
+  .close-h { color: var(--ink); font-weight: 700; }
+  @media (max-width: 640px) { .lead-img { aspect-ratio: 16 / 9; } }
+</style>

@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { allPosts, PROMISES } from '../data/content';
+import { CONTACT } from '../data/site';
+
+const latest = allPosts().filter((p) => p.title !== 'Planning school building work around the term calendar').slice(0, 3);
+const promiseText: Record<string, string> = {
+  'Clear communication': 'You know where the project stands and how decisions are made.',
+  'Proactive problem-solving': 'Issues are identified early and worked through with you.',
+  'Programme control': 'Sequencing and progress are planned and managed actively.',
+  'Transparent costs': 'Scope and cost implications are discussed openly.',
+  'Coordinated trades': 'Delivery activities are planned to work together.',
+};
+---
+<Base title="Home">
+  <!-- Hero video -->
+  <section class="hero" aria-label="Introduction">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/hero-poster.jpg" aria-hidden="true">
+      <source src="/media/hero-loop.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="container hero-inner">
+      <span class="hero-rule"></span>
+      <h1 class="hero-title">For Better Outcomes.</h1>
+    </div>
+    <button class="hero-pause" type="button" aria-label="Pause background video" aria-pressed="false">
+      <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" class="i-pause"><rect x="1" y="1" width="4" height="14" fill="#fff"/><rect x="9" y="1" width="4" height="14" fill="#fff"/></svg>
+      <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" class="i-play"><path d="M2 1 L13 8 L2 15 Z" fill="#fff"/></svg>
+    </button>
+  </section>
+
+  <!-- Intro -->
+  <section class="container intro">
+    <div class="stack" style="gap: 24px">
+      <div class="eyebrow ruled">Commercial &amp; education projects</div>
+      <h2 class="intro-title">Expert project management for commercial and education projects.</h2>
+    </div>
+    <div class="intro-right">
+      <p class="lead">Commercial fitouts for businesses and property owners, and learning environments for schools and education providers.</p>
+      <div class="btn-row" style="justify-content: flex-end">
+        <a class="btn" href="#contact">Discuss a project</a>
+        <a class="btn btn-outline" href="#contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus areas -->
+  <section class="band-alt">
+    <div class="container section stack" style="gap: 48px">
+      <div class="stack" style="gap: 16px; max-width: 640px">
+        <div class="eyebrow">Our focus areas</div>
+        <h2 class="h2">Two areas of focus, one project management approach.</h2>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-card">
+          <img src="/images/commercial-fitouts.jpg" alt="Contemporary office reception with a curved oak-battened desk and a glass-walled meeting room" loading="lazy" width="1600" height="900">
+          <div class="focus-body">
+            <div class="eyebrow">01</div>
+            <h3 class="focus-title">Commercial Fitouts</h3>
+            <p class="body">Fitouts for offices, workplaces and other commercial spaces, managed from scope through to handover.</p>
+            <ul>
+              <li>New fitouts and refits of existing spaces</li>
+              <li>Planning around access and how the building is used</li>
+              <li>Coordinated trades and a clear programme</li>
+            </ul>
+            <a class="btn" href="/commercial-fitouts">Explore commercial fitouts</a>
+          </div>
+        </article>
+        <article class="focus-card">
+          <img src="/images/learning-environments.jpg" alt="Bright learning space with a timber-framed window seat, bookshelves and group tables" loading="lazy" width="1600" height="900">
+          <div class="focus-body">
+            <div class="eyebrow">02</div>
+            <h3 class="focus-title">Learning Environments</h3>
+            <p class="body">Projects for schools and other education facilities, planned around teaching, site access and term dates.</p>
+            <ul>
+              <li>Learning space fitouts and refurbishments</li>
+              <li>New builds and building upgrades</li>
+              <li>Work sequenced with the school calendar in mind</li>
+            </ul>
+            <a class="btn" href="/learning-environments">Explore learning environments</a>
+          </div>
+        </article>
+      </div>
+      <p class="body">We also deliver refurbishments, new builds and trade packages for other commercial clients, primarily across the Lower North Island. <a href="#contact" class="text-link">Talk with us about your project</a></p>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section id="how" class="container how">
+    <div class="how-left">
+      <div class="eyebrow">How we work</div>
+      <h2 class="h2">Project management at the centre of every job.</h2>
+      <img src="/images/how-we-work.jpg" alt="Project manager working at a laptop with a task board, with a calendar and programme timeline on two monitors behind" loading="lazy" width="1200" height="800">
+    </div>
+    <ol class="how-list">
+      {PROMISES.map((p, i) => (
+        <li>
+          <span class="num">0{i + 1}</span>
+          <div>
+            <h3 class="h4">{p}</h3>
+            <p class="body">{promiseText[p]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Audiences -->
+  <section class="band-dark">
+    <div class="container section split audience">
+      <div class="stack aud">
+        <div class="eyebrow">For architects</div>
+        <h2 class="aud-title">A considered design needs well-managed delivery.</h2>
+        <p>Clear communication, coordinated trades and proactive problem-solving, so your design is delivered as intended.</p>
+        <a href="#contact">Discuss a project</a>
+      </div>
+      <div class="stack aud aud-right">
+        <div class="eyebrow">For property owners and schools</div>
+        <h2 class="aud-title">Clear decisions and well-coordinated delivery.</h2>
+        <p>Talk with us about the scope, programme and next steps for your property or school.</p>
+        <a href="#contact">Book a site visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & News -->
+  <section class="container section stack" style="gap: 40px">
+    <div class="section-head">
+      <div class="stack" style="gap: 16px">
+        <div class="eyebrow">Projects &amp; News</div>
+        <h2 class="h2">Latest from Aspect Projects</h2>
+      </div>
+      <a href="/projects-news" class="text-link">View all</a>
+    </div>
+    <div class="cards-3">
+      {latest.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="band-alt">
+    <div class="container section split contact">
+      <div class="contact-left">
+        <div class="eyebrow">Next step</div>
+        <h2 class="h2">Talk with us about your project.</h2>
+        <p class="body" style="font-size: 17px; line-height: 1.7">Share what you need and your proposed timing. We can discuss the scope before preparing a quote.</p>
+        <div class="contact-links">
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+        </div>
+        <img src="/images/talk-to-us.jpg" alt="Team members working at computers in a bright office" loading="lazy" width="1600" height="900">
+      </div>
+      <div class="contact-right">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const btn = document.querySelector<HTMLButtonElement>('.hero-pause');
+  if (video && btn) {
+    const set = (paused: boolean) => {
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      btn.classList.toggle('paused', paused);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); set(true); }
+    btn.addEventListener('click', () => {
+      if (video.paused) { video.play(); set(false); } else { video.pause(); set(true); }
+    });
+  }
+</script>
+
+<style>
+  .hero { position: relative; height: 720px; max-height: 85vh; min-height: 460px; overflow: hidden; background: #1c1c1c; color: #fff; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.2); }
+  .hero-inner { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .hero-rule { width: 96px; height: 3px; background: var(--brand-grey); }
+  .hero-title { font-size: clamp(36px, 5vw, 68px); line-height: 1.05; font-weight: 700; }
+  .hero-pause { position: absolute; right: 32px; bottom: 32px; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.8); background: rgba(17,17,17,0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .hero-pause .i-play { display: none; }
+  .hero-pause.paused .i-play { display: block; }
+  .hero-pause.paused .i-pause { display: none; }
+
+  .intro { padding-top: 88px; padding-bottom: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px 64px; align-items: start; }
+  .intro-title { font-size: clamp(34px, 4vw, 48px); line-height: 1.12; font-weight: 300; }
+  .intro-right { display: flex; flex-direction: column; align-items: flex-end; gap: 28px; padding-top: 50px; }
+  .intro-right .lead { max-width: 416px; text-align: right; }
+
+  .focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; }
+  .focus-card { background: #fff; display: flex; flex-direction: column; }
+  .focus-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .focus-body { padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 3px solid var(--ink); flex: 1; }
+  .focus-title { font-size: 30px; line-height: 1.25; font-weight: 700; }
+  .focus-body ul { padding-left: 20px; margin: 0; line-height: 1.9; color: #333; }
+  .focus-body .btn { align-self: flex-start; margin-top: auto; }
+
+  .how { padding-top: 72px; padding-bottom: 104px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 64px; }
+  .how-left { display: flex; flex-direction: column; gap: 20px; }
+  .how-left img { flex: 1 1 0; min-height: 360px; margin-top: 28px; width: 100%; object-fit: cover; object-position: 50% 60%; }
+  .how-list { list-style: none; margin: 168px 0 0; padding: 0; }
+  .how-list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .how-list li:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-size: 15px; color: var(--ink-muted); }
+  .h4 { font-size: 19px; line-height: 1.35; font-weight: 700; margin-bottom: 6px; }
+
+  .audience .aud { gap: 16px; }
+  .aud-title { font-size: 30px; font-weight: 300; line-height: 1.3; }
+  .aud p { color: #d6d6d6; font-size: 17px; line-height: 1.7; }
+  .aud a { color: #fff; font-weight: 700; }
+  .aud-right { padding-left: 24px; border-left: 1px solid #444; }
+
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+
+  .contact-left { display: flex; flex-direction: column; gap: 20px; }
+  .contact-links { display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; padding-top: 8px; }
+  .contact-left img { flex: 1 1 0; min-height: 280px; margin-top: 12px; width: 100%; object-fit: cover; object-position: 65% 50%; }
+  .contact-right { margin-top: 46px; }
+
+  @media (max-width: 760px) {
+    .intro-right { align-items: flex-start; padding-top: 0; }
+    .intro-right .lead { text-align: left; }
+    .intro-right .btn-row { justify-content: flex-start !important; }
+    .how-list { margin-top: 0; }
+    .how-left img { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+    .aud-right { padding-left: 0; border-left: 0; padding-top: 32px; border-top: 1px solid #444; }
+    .contact-right { margin-top: 0; }
+    .contact-left img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+    .focus-body { padding: 28px 24px 32px; }
+    .hero-pause { right: 20px; bottom: 20px; }
+  }
+</style>

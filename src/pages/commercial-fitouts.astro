@@ -1,0 +1,33 @@
+---
+import FocusPage from '../components/FocusPage.astro';
+---
+<FocusPage
+  area="commercial"
+  num="01"
+  name="Commercial Fitouts"
+  description="Fitouts and refits for offices, workplaces and other commercial spaces, managed from scope through to handover, primarily across the Lower North Island."
+  hero={{ src: '/images/commercial-fitouts.jpg', alt: 'Contemporary office reception with a curved oak-battened desk and a glass-walled meeting room', position: '50% 55%' }}
+  introHeading="Fitouts managed from scope through to handover."
+  introText="We manage fitouts and refits for offices, workplaces and other commercial spaces, primarily across the Lower North Island. Project management sits at the centre of every job: clear communication, programme control, transparent costs and coordinated trades."
+  secondaryCta="Request a quote"
+  servicesHeading="Commercial spaces, delivered as planned."
+  services={[
+    { title: 'New fitouts', text: 'Fitting out new or empty tenancies for offices, workplaces and other commercial uses.' },
+    { title: 'Refits and refurbishments', text: 'Updating existing spaces as needs change, planned around how the building is used.' },
+    { title: 'Work in occupied buildings', text: 'Staging work so businesses can keep operating, with access and disruption discussed up front.' },
+    { title: 'Trade packages', text: 'Defined trade packages, coordinated with the wider project team.' },
+  ]}
+  stepsHeading="A clear process from first conversation to handover."
+  steps={[
+    { title: 'Discuss the project', text: 'Tell us what you need, your proposed timing and any constraints.' },
+    { title: 'Site visit and scope', text: 'We visit the space and work through the scope with you before pricing.' },
+    { title: 'Quote and programme', text: 'You receive a clear quote and a programme for how the work will run.' },
+    { title: 'Delivery and handover', text: 'We manage the trades and keep you informed through to handover.' },
+  ]}
+  audiences={[
+    { label: 'For architects', heading: 'A considered design needs well-managed delivery.', text: 'Clear communication, coordinated trades and proactive problem-solving, so your design is delivered as intended.', cta: 'Discuss a project' },
+    { label: 'For property owners and tenants', heading: 'Clear decisions and well-coordinated delivery.', text: 'Talk with us about the scope, programme and next steps for your commercial space.', cta: 'Book a site visit' },
+  ]}
+  closeHeading="Planning a fitout?"
+  closeText="Share what you need and your proposed timing. We can discuss the scope before preparing a quote."
+/>

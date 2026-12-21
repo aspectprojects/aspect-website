@@ -1,0 +1,33 @@
+---
+import FocusPage from '../components/FocusPage.astro';
+---
+<FocusPage
+  area="learning"
+  num="02"
+  name="Learning Environments"
+  description="Fitouts, refurbishments, new builds and outdoor spaces for schools and education providers, planned around the school calendar, primarily across the Lower North Island."
+  hero={{ src: '/images/learning-environments.jpg', alt: 'Bright learning space with a timber-framed window seat, bookshelves and group tables' }}
+  introHeading="Learning spaces delivered around the school calendar."
+  introText="We manage fitouts, refurbishments, new builds and outdoor spaces for schools and education providers, primarily across the Lower North Island. Work is planned around teaching, site access and term dates, so spaces are ready when students need them."
+  secondaryCta="Book a site visit"
+  servicesHeading="Indoor and outdoor spaces for learning."
+  services={[
+    { title: 'Learning space fitouts', text: 'Fitting out classrooms and shared learning spaces for how they will be used.' },
+    { title: 'Upgrades and refurbishments', text: 'Updating existing spaces, from flooring to full refurbishments.' },
+    { title: 'New builds and outdoor spaces', text: 'New buildings, playgrounds and play areas on school sites.' },
+    { title: 'Holiday-period works', text: 'Work scheduled into the school holidays where it suits the project.' },
+  ]}
+  stepsHeading="A clear process that fits around your school."
+  steps={[
+    { title: 'Discuss the project', text: 'Tell us what your school needs, your proposed timing and any constraints.' },
+    { title: 'Site visit and scope', text: 'We visit the site and work through the scope, access and term dates with you.' },
+    { title: 'Quote and programme', text: 'You receive a clear quote and a programme planned around the school calendar.' },
+    { title: 'Delivery and handover', text: 'We manage the trades and keep the school informed through to handover.' },
+  ]}
+  audiences={[
+    { label: 'For principals and boards', heading: 'Clear decisions and work planned around teaching.', text: 'Talk with us about the scope, programme and how the work fits around your school calendar.', cta: 'Book a site visit' },
+    { label: 'For architects', heading: 'A considered design needs well-managed delivery.', text: 'Clear communication, coordinated trades and proactive problem-solving, so your design is delivered as intended.', cta: 'Discuss a project' },
+  ]}
+  closeHeading="Planning work at your school?"
+  closeText="Talk with us about the scope, proposed timing and how the work fits around your school calendar."
+/>

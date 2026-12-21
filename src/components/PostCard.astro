@@ -1,0 +1,25 @@
+---
+import type { Post } from '../data/content';
+interface Props { post: Post; showSummary?: boolean; headingLevel?: 'h2' | 'h3' }
+const { post, showSummary = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="card" data-type={post.type} data-area={post.focusArea}>
+  {post.image
+    ? <a href={post.href} class="pic" tabindex="-1" aria-hidden="true"><img src={post.image.src} alt="" loading="lazy" width="600" height="400"></a>
+    : <div class="pic placeholder-pic"></div>}
+  <div class="label">{post.label}</div>
+  <H class="title"><a href={post.href}>{post.title}</a></H>
+  {showSummary && <p class="summary">{post.summary}</p>}
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 14px; }
+  .pic img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .placeholder-pic { background: var(--placeholder); aspect-ratio: 3 / 2; }
+  .label { font-size: 13px; color: var(--ink-muted); }
+  .title { font-size: 20px; line-height: 1.35; font-weight: 700; }
+  .title a { text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .summary { color: var(--ink-body); font-size: 16px; line-height: 1.6; }
+</style>
