@@ -16,6 +16,8 @@ export default defineConfig({
 		env: {
 			// Aspect's CRM (aspect-crm). Website enquiries go to <CRM_URL>/api/leads/web.
 			CRM_URL: bindings.text("https://crm.aspectprojects.co.nz"),
+			// Session storage for Astro (created by the first deploy as "aspect-website-session").
+			SESSION: bindings.kv({ id: "cd77fdcca6a7497e87c647d58e558e3a" }),
 		},
 	},
 });
