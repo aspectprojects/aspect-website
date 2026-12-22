@@ -18,7 +18,7 @@ Content (projects and articles) lives in `src/data/content.ts` for now. The staf
 ## Forms
 
 - **Enquiries** go to Aspect's CRM (aspect-crm) through `/api/enquiry`, using the CRM's **Website leads** endpoint (`POST <CRM_URL>/api/leads/web`). In the CRM, an admin creates a key under **Settings → Website leads** and picks who owns website leads; add that key here as the `CRM_LEADS_KEY` secret. `CRM_URL` is set in `cloudflare.config.ts` (`https://crm.aspectprojects.co.nz`). Without the key, enquiries are accepted but not stored, and the form says so.
-- **Email sign-ups** post straight to Aspect's email platform (`<EMAIL_PLATFORM_URL>/subscribe`), which handles double opt-in and spam protection. Set `EMAIL_PLATFORM_URL` in `src/data/site.ts`. In the email platform's settings, set the sign-up redirect to `https://www.aspectprojects.co.nz/subscribed`.
+- **Email sign-ups** post straight to Aspect's email platform (`<EMAIL_PLATFORM_URL>/subscribe`), which handles double opt-in and spam protection. `EMAIL_PLATFORM_URL` is set in `src/data/site.ts` (https://email.aspectprojects.co.nz). In the email platform's settings, set the sign-up redirect to `https://www.aspectprojects.co.nz/subscribed`.
 
 ## Develop
 
