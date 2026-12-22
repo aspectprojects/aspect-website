@@ -30,7 +30,7 @@ npm run build      # static pages plus the Worker for /api routes
 
 ## Deploy
 
-In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, choose this repository, build command `npm run build`, deploy command `npx cf deploy --prebuilt` (not the default `npx wrangler deploy`, which doesn't read `cloudflare.config.ts`). Node 22.23.4 or newer is needed; `.node-version` sets it for Cloudflare's build. Every push to `main` redeploys. Add the `CRM_LEADS_KEY` secret under **Settings → Variables and Secrets**.
+In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, choose this repository, build command `npm run build`, deploy command `npx cf deploy --prebuilt` (not the default `npx wrangler deploy`, which doesn't read `cloudflare.config.ts`). Node 22.23.4 or newer is needed (Cloudflare's build image uses Node 24). Every push to `main` redeploys. Add the `CRM_LEADS_KEY` secret under **Settings → Variables and Secrets**.
 
 ## Brand
 
